@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HEIC to JPG Converter (No Upload, Private) — Photo Fixer</title>
+  <meta name="description" content="Convert iPhone HEIC and HEIF photos to standard JPG directly in your browser. Nothing is uploaded, GPS location data is removed, and there are no limits.">
+  <link rel="canonical" href="https://welles-carbert.github.io/photo-fixer/heic-to-jpg.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Photo Fixer">
+  <meta property="og:title" content="HEIC to JPG Converter (No Upload, Private) — Photo Fixer">
+  <meta property="og:description" content="Convert iPhone HEIC and HEIF photos to standard JPG directly in your browser. Nothing is uploaded and GPS location data is stripped.">
+  <meta property="og:url" content="https://welles-carbert.github.io/photo-fixer/heic-to-jpg.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="HEIC to JPG Converter — Photo Fixer">
+  <meta name="twitter:description" content="Turn iPhone HEIC photos into normal JPGs on your own device. No uploads.">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Photo Fixer",
+        "url": "https://welles-carbert.github.io/photo-fixer/heic-to-jpg.html",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All",
+        "description": "Convert HEIC and HEIF iPhone photos to JPG directly in your browser without uploading files.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why can my Windows PC or a website not open HEIC photos?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Apple uses HEIC by default on modern iPhones to save storage space, but many Windows setups, older programs, and upload forms still expect standard JPG files."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I make my iPhone take JPG photos instead of HEIC?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On your iPhone, open Settings, tap Camera, tap Formats, and choose Most Compatible. New photos will save as JPG instead of HEIC."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I convert several HEIC photos to JPG at once?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Select or drop multiple HEIC files at the same time. Each photo is converted one by one on your device and appears with its own download button."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will converting HEIC to JPG turn my photo sideways?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. This tool reads the photo's orientation before saving, so portrait and landscape pictures stay upright."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to tool</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html">Photo Fixer</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="heic-to-jpg.html" aria-current="page">HEIC to JPG</a>
+        <a href="webp-to-png.html">WebP to PNG</a>
+        <a href="compress-image.html">Shrink</a>
+        <a href="remove-photo-location.html">Remove location</a>
+        <a href="index.html">All tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <h1>HEIC to JPG</h1>
+    <p class="also-called">Also called: HEIC to JPEG, HEIC converter, convert iPhone photo to JPG</p>
+    <p class="intro">Turn iPhone HEIC or HEIF photos into normal JPG files that open on Windows, Android, and every website form. Drop one or several photos below and download the JPGs right away.</p>
+
+    <section class="photo-tool" aria-label="HEIC to JPG converter" data-photo-tool data-format="jpg" data-size="original" data-quality="85" data-preload-heic="true">
+      <p class="privacy-line">Your photos never leave this device. All work happens in your browser.</p>
+
+      <div class="drop-zone">
+        <input class="drop-zone-input" type="file" id="photo-input" multiple accept=".heic,.heif,.jpg,.jpeg,.png,.webp,.avif,.gif,.bmp,image/*" aria-label="Choose HEIC photos to convert to JPG">
+        <p class="drop-zone-primary">Drop photos here, or tap to choose files</p>
+        <p class="drop-zone-formats">HEIC, HEIF, JPG, PNG, WebP, AVIF, GIF, BMP</p>
+      </div>
+
+      <div class="tool-controls">
+        <div class="control-group">
+          <span class="control-label" id="format-label">Save as</span>
+          <div class="segmented" role="group" aria-labelledby="format-label">
+            <button type="button" class="segmented-btn" data-format-option="jpg" aria-pressed="true">JPG</button>
+            <button type="button" class="segmented-btn" data-format-option="png" aria-pressed="false">PNG</button>
+            <button type="button" class="segmented-btn" data-format-option="webp" aria-pressed="false">WebP</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="size-select">Size</label>
+          <select class="control-select" id="size-select" data-size-select>
+            <option value="original" selected>Original</option>
+            <option value="large">Large (2048px)</option>
+            <option value="medium">Medium (1280px)</option>
+            <option value="small">Small (800px)</option>
+          </select>
+        </div>
+
+        <div class="control-group" data-quality-group>
+          <label class="control-label" for="quality-range">
+            <span>Quality</span>
+            <span class="control-value" data-quality-value>85%</span>
+          </label>
+          <div class="control-range-wrap">
+            <input class="control-range" type="range" id="quality-range" min="40" max="95" step="5" value="85" data-quality-input>
+          </div>
+        </div>
+      </div>
+
+      <p class="offline-note">Works offline once this page has loaded.</p>
+
+      <div class="tool-status" data-tool-status hidden role="status" aria-live="polite"></div>
+
+      <div class="results-section" data-results-section hidden aria-live="polite">
+        <div class="results-bar">
+          <p class="results-summary" data-results-summary></p>
+          <button type="button" class="start-over-btn" data-start-over>Start over</button>
+        </div>
+        <ul class="results-list" data-results-list></ul>
+      </div>
+    </section>
+
+    <!-- AD SPOT 1 of 2 -->
+    <div class="ad-slot" aria-label="Advertisement"></div>
+
+    <section class="help-section" aria-labelledby="help-heading">
+      <h2 id="help-heading">What HEIC is and why iPhones use it</h2>
+      <p>HEIC stands for High Efficiency Image Container. Apple switched iPhones and iPads to HEIC so photos take up less storage space than older JPG files while keeping similar visual detail. That works fine inside Apple apps, but when you copy photos to a Windows PC, attach them to an email, or upload them to a job application or government portal, you often hit an error saying the file type is not supported.</p>
+      <p>This tool decodes HEIC right inside your web browser and saves a clean JPG copy on your device. Because nothing is sent to a server, private family photos, ID documents, and receipts stay on your own screen. Any hidden GPS location and camera details are also removed when the JPG is created.</p>
+      <h3>How to make your iPhone save JPG instead</h3>
+      <p>If you would rather not deal with HEIC files in the future, you can change one setting on your iPhone. Open <strong>Settings &gt; Camera &gt; Formats</strong> and select <strong>Most Compatible</strong>. From that point on, your iPhone camera saves new pictures as standard JPG files. Photos you already took will stay as HEIC, and you can convert them here whenever you need to.</p>
+    </section>
+
+    <!-- AD SPOT 2 of 2 -->
+    <div class="ad-slot" aria-label="Advertisement"></div>
+
+    <section class="faq-section" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3 class="faq-question">Why can my Windows PC or a website not open HEIC photos?</h3>
+        <p class="faq-answer">Apple uses HEIC by default on modern iPhones to save storage space, but many Windows setups, older programs, and upload forms still expect standard JPG files.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-question">How do I make my iPhone take JPG photos instead of HEIC?</h3>
+        <p class="faq-answer">On your iPhone, open Settings, tap Camera, tap Formats, and choose Most Compatible. New photos will save as JPG instead of HEIC.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-question">Can I convert several HEIC photos to JPG at once?</h3>
+        <p class="faq-answer">Yes. Select or drop multiple HEIC files at the same time. Each photo is converted one by one on your device and appears with its own download button.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-question">Will converting HEIC to JPG turn my photo sideways?</h3>
+        <p class="faq-answer">No. This tool reads the photo's orientation before saving, so portrait and landscape pictures stay upright.</p>
+      </div>
+    </section>
+
+    <section class="other-tools" aria-labelledby="other-tools-heading">
+      <h2 id="other-tools-heading">Other tools</h2>
+      <ul class="other-tools-links">
+        <li><a href="heic-to-png.html">HEIC to PNG</a></li>
+        <li><a href="webp-to-png.html">WebP to PNG</a></li>
+        <li><a href="webp-to-jpg.html">WebP to JPG</a></li>
+        <li><a href="png-to-jpg.html">PNG to JPG</a></li>
+        <li><a href="avif-to-jpg.html">AVIF to JPG</a></li>
+        <li><a href="compress-image.html">Image size reducer</a></li>
+        <li><a href="remove-photo-location.html">Remove location</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; 2026 Photo Fixer</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="disclosure.html">Disclosure</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/fixer.js" defer></script>
+</body>
+</html>

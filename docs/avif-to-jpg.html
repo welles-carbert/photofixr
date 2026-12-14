@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AVIF to JPG Converter (No Upload, Private) — Photo Fixer</title>
+  <meta name="description" content="Convert AVIF images to standard JPG photos directly in your browser. Works offline once loaded, removes metadata, and never uploads your files.">
+  <link rel="canonical" href="https://welles-carbert.github.io/photo-fixer/avif-to-jpg.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Photo Fixer">
+  <meta property="og:title" content="AVIF to JPG Converter (No Upload, Private) — Photo Fixer">
+  <meta property="og:description" content="Convert AVIF images to standard JPG photos directly in your browser. Never uploads your files.">
+  <meta property="og:url" content="https://welles-carbert.github.io/photo-fixer/avif-to-jpg.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="AVIF to JPG Converter — Photo Fixer">
+  <meta name="twitter:description" content="Turn .avif files into standard JPG photos locally in your browser.">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Photo Fixer",
+        "url": "https://welles-carbert.github.io/photo-fixer/avif-to-jpg.html",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All",
+        "description": "Convert AVIF images to JPG directly in your browser without uploading files.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is an AVIF file?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "AVIF is a newer image format used by many websites because it creates very small downloads. Modern browsers can show AVIF, but many desktop apps, email clients, and upload forms still do not accept it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why did my AVIF file fail to open on an older browser?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "This tool uses your browser's built-in AVIF support so nothing has to be uploaded. Current versions of Chrome, Firefox, Edge, and Safari all open AVIF directly."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I convert AVIF to PNG instead of JPG?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Tap PNG under Save as before or after dropping your file, and your browser will save a PNG copy instead."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to tool</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html">Photo Fixer</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="heic-to-jpg.html">HEIC to JPG</a>
+        <a href="webp-to-png.html">WebP to PNG</a>
+        <a href="compress-image.html">Shrink</a>
+        <a href="remove-photo-location.html">Remove location</a>
+        <a href="index.html">All tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <h1>AVIF to JPG</h1>
+    <p class="also-called">Also called: AVIF to JPEG, convert AVIF to JPG, open AVIF photo</p>
+    <p class="intro">Saved a .avif picture from the web that your photo viewer or upload form rejects? Drop it below to turn it into a plain JPG directly in your browser.</p>
+
+    <section class="photo-tool" aria-label="AVIF to JPG converter" data-photo-tool data-format="jpg" data-size="original" data-quality="85">
+      <p class="privacy-line">Your photos never leave this device. All work happens in your browser.</p>
+
+      <div class="drop-zone">
+        <input class="drop-zone-input" type="file" id="photo-input" multiple accept=".avif,.heic,.heif,.jpg,.jpeg,.png,.webp,.gif,.bmp,image/*" aria-label="Choose AVIF images to convert to JPG">
+        <p class="drop-zone-primary">Drop photos here, or tap to choose files</p>
+        <p class="drop-zone-formats">AVIF, HEIC, HEIF, JPG, PNG, WebP, GIF, BMP</p>
+      </div>
+
+      <div class="tool-controls">
+        <div class="control-group">
+          <span class="control-label" id="format-label">Save as</span>
+          <div class="segmented" role="group" aria-labelledby="format-label">
+            <button type="button" class="segmented-btn" data-format-option="jpg" aria-pressed="true">JPG</button>
+            <button type="button" class="segmented-btn" data-format-option="png" aria-pressed="false">PNG</button>
+            <button type="button" class="segmented-btn" data-format-option="webp" aria-pressed="false">WebP</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="size-select">Size</label>
+          <select class="control-select" id="size-select" data-size-select>
+            <option value="original" selected>Original</option>
+            <option value="large">Large (2048px)</option>
+            <option value="medium">Medium (1280px)</option>
+            <option value="small">Small (800px)</option>
+          </select>
+        </div>
+
+        <div class="control-group" data-quality-group>
+          <label class="control-label" for="quality-range">
+            <span>Quality</span>
+            <span class="control-value" data-quality-value>85%</span>
+          </label>
+          <div class="control-range-wrap">
+            <input class="control-range" type="range" id="quality-range" min="40" max="95" step="5" value="85" data-quality-input>
+          </div>
+        </div>
+      </div>
+
+      <p class="offline-note">Works offline once this page has loaded.</p>
+
+      <div class="tool-status" data-tool-status hidden role="status" aria-live="polite"></div>
+
+      <div class="results-section" data-results-section hidden aria-live="polite">
+        <div class="results-bar">
+          <p class="results-summary" data-results-summary></p>
+          <button type="button" class="start-over-btn" data-start-over>Start over</button>
+        </div>
+        <ul class="results-list" data-results-list></ul>
+      </div>
+    </section>
+
+    <!-- AD SPOT 1 of 2 -->
+    <div class="ad-slot" aria-label="Advertisement"></div>
+
+    <section class="help-section" aria-labelledby="help-heading">
+      <h2 id="help-heading">Why AVIF photos will not open everywhere yet</h2>
+      <p>AVIF is an even newer web image format than WebP. Large websites use it because it shrinks pictures down for fast mobile loading. Just like WebP, though, saving an AVIF image to your computer leaves you with a file that older photo editors, office apps, print kiosks, and upload forms often refuse to open.</p>
+      <p>Modern browsers already have an AVIF decoder built in. This tool draws your AVIF image onto a local canvas inside the browser tab and writes out a normal JPG file on your device. If the AVIF had transparent areas, they are filled with white in the JPG. If you need to keep transparency or want lossless output, switch Save as to PNG above.</p>
+      <p>Nothing is sent to a server, there are no daily limits, and you can drop several AVIF files at once.</p>
+    </section>
+
+    <!-- AD SPOT 2 of 2 -->
+    <div class="ad-slot" aria-label="Advertisement"></div>
+
+    <section class="faq-section" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3 class="faq-question">What is an AVIF file?</h3>
+        <p class="faq-answer">AVIF is a newer image format used by many websites because it creates very small downloads. Modern browsers can show AVIF, but many desktop apps, email clients, and upload forms still do not accept it.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-question">Why did my AVIF file fail to open on an older browser?</h3>
+        <p class="faq-answer">This tool uses your browser's built-in AVIF support so nothing has to be uploaded. Current versions of Chrome, Firefox, Edge, and Safari all open AVIF directly.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-question">Can I convert AVIF to PNG instead of JPG?</h3>
+        <p class="faq-answer">Yes. Tap PNG under Save as before or after dropping your file, and your browser will save a PNG copy instead.</p>
+      </div>
+    </section>
+
+    <section class="other-tools" aria-labelledby="other-tools-heading">
+      <h2 id="other-tools-heading">Other tools</h2>
+      <ul class="other-tools-links">
+        <li><a href="heic-to-jpg.html">HEIC to JPG</a></li>
+        <li><a href="heic-to-png.html">HEIC to PNG</a></li>
+        <li><a href="webp-to-png.html">WebP to PNG</a></li>
+        <li><a href="webp-to-jpg.html">WebP to JPG</a></li>
+        <li><a href="png-to-jpg.html">PNG to JPG</a></li>
+        <li><a href="compress-image.html">Image size reducer</a></li>
+        <li><a href="remove-photo-location.html">Remove location</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; 2026 Photo Fixer</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="disclosure.html">Disclosure</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/fixer.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebP to JPG Converter (No Upload, Browser-Only) — Photo Fixer</title>
+  <meta name="description" content="Convert WebP images to normal JPG photos directly in your browser. Nothing is uploaded, files stay small, and metadata is removed on save.">
+  <link rel="canonical" href="https://welles-carbert.github.io/photo-fixer/webp-to-jpg.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Photo Fixer">
+  <meta property="og:title" content="WebP to JPG Converter (No Upload, Browser-Only) — Photo Fixer">
+  <meta property="og:description" content="Convert WebP images to normal JPG photos directly in your browser. Nothing is uploaded.">
+  <meta property="og:url" content="https://welles-carbert.github.io/photo-fixer/webp-to-jpg.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="WebP to JPG Converter — Photo Fixer">
+  <meta name="twitter:description" content="Convert WebP files to standard JPG images right on your device.">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Photo Fixer",
+        "url": "https://welles-carbert.github.io/photo-fixer/webp-to-jpg.html",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All",
+        "description": "Convert WebP files to standard JPG images locally inside your browser.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What happens if my WebP image has a transparent background?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "JPG does not support transparency, so any clear areas are filled with solid white. If you want to keep transparency, switch Save as to PNG."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does converting WebP to JPG lower picture quality?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "At the default 85% quality setting, photos look nearly identical to the original while staying compact. You can raise the quality slider up to 95% if you want less compression."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I convert an animated WebP file?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "This tool converts still images and saves the first frame of animated files as a single JPG."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to tool</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html">Photo Fixer</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="heic-to-jpg.html">HEIC to JPG</a>
+        <a href="webp-to-png.html">WebP to PNG</a>
+        <a href="compress-image.html">Shrink</a>
+        <a href="remove-photo-location.html">Remove location</a>
+        <a href="index.html">All tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <h1>WebP to JPG</h1>
+    <p class="also-called">Also called: WebP to JPEG, convert WebP to JPG, change WebP to normal photo</p>
+    <p class="intro">Turn WebP pictures saved from the web into plain JPG photos that open in every viewer, slide deck, and upload form. Drop one or more files below to convert them locally.</p>
+
+    <section class="photo-tool" aria-label="WebP to JPG converter" data-photo-tool data-format="jpg" data-size="original" data-quality="85">
+      <p class="privacy-line">Your photos never leave this device. All work happens in your browser.</p>
+
+      <div class="drop-zone">
+        <input class="drop-zone-input" type="file" id="photo-input" multiple accept=".webp,.heic,.heif,.jpg,.jpeg,.png,.avif,.gif,.bmp,image/*" aria-label="Choose WebP images to convert to JPG">
+        <p class="drop-zone-primary">Drop photos here, or tap to choose files</p>
+        <p class="drop-zone-formats">WebP, HEIC, HEIF, JPG, PNG, AVIF, GIF, BMP</p>
+      </div>
+
+      <div class="tool-controls">
+        <div class="control-group">
+          <span class="control-label" id="format-label">Save as</span>
+          <div class="segmented" role="group" aria-labelledby="format-label">
+            <button type="button" class="segmented-btn" data-format-option="jpg" aria-pressed="true">JPG</button>
+            <button type="button" class="segmented-btn" data-format-option="png" aria-pressed="false">PNG</button>
+            <button type="button" class="segmented-btn" data-format-option="webp" aria-pressed="false">WebP</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="size-select">Size</label>
+          <select class="control-select" id="size-select" data-size-select>
+            <option value="original" selected>Original</option>
+            <option value="large">Large (2048px)</option>
+            <option value="medium">Medium (1280px)</option>
+            <option value="small">Small (800px)</option>
+          </select>
+        </div>
+
+        <div class="control-group" data-quality-group>
+          <label class="control-label" for="quality-range">
+            <span>Quality</span>
+            <span class="control-value" data-quality-value>85%</span>
+          </label>
+          <div class="control-range-wrap">
+            <input class="control-range" type="range" id="quality-range" min="40" max="95" step="5" value="85" data-quality-input>
+          </div>
+        </div>
+      </div>
+
+      <p class="offline-note">Works offline once this page has loaded.</p>
+
+      <div class="tool-status" data-tool-status hidden role="status" aria-live="polite"></div>
+
+      <div class="results-section" data-results-section hidden aria-live="polite">
+        <div class="results-bar">
+          <p class="results-summary" data-results-summary></p>
+          <button type="button" class="start-over-btn" data-start-over>Start over</button>
+        </div>
+        <ul class="results-list" data-results-list></ul>
+      </div>
+    </section>
+
+    <!-- AD SPOT 1 of 2 -->
+    <div class="ad-slot" aria-label="Advertisement"></div>
+
+    <section class="help-section" aria-labelledby="help-heading">
+      <h2 id="help-heading">When WebP to JPG is the right move</h2>
+      <p>JPG is the most widely accepted photo format on phones, computers, printers, and websites. When you save a product photo, recipe picture, or real estate image from a website and end up with a WebP file, converting it to JPG keeps the file size small while making sure it opens everywhere without trouble.</p>
+      <p>The default 85% quality setting balances sharp detail with a reasonable file size. If you are converting a logo, icon, or graphic with a transparent background, remember that JPG replaces clear pixels with white. For those images, tap PNG in the Save as control above or visit <a href="webp-to-png.html">WebP to PNG</a>.</p>
+      <p>Every conversion runs inside your browser with no server upload. Once this page has loaded, it keeps working even if your connection drops.</p>
+    </section>
+
+    <!-- AD SPOT 2 of 2 -->
+    <div class="ad-slot" aria-label="Advertisement"></div>
+
+    <section class="faq-section" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3 class="faq-question">What happens if my WebP image has a transparent background?</h3>
+        <p class="faq-answer">JPG does not support transparency, so any clear areas are filled with solid white. If you want to keep transparency, switch Save as to PNG.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-question">Does converting WebP to JPG lower picture quality?</h3>
+        <p class="faq-answer">At the default 85% quality setting, photos look nearly identical to the original while staying compact. You can raise the quality slider up to 95% if you want less compression.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-question">Can I convert an animated WebP file?</h3>
+        <p class="faq-answer">This tool converts still images and saves the first frame of animated files as a single JPG.</p>
+      </div>
+    </section>
+
+    <section class="other-tools" aria-labelledby="other-tools-heading">
+      <h2 id="other-tools-heading">Other tools</h2>
+      <ul class="other-tools-links">
+        <li><a href="webp-to-png.html">WebP to PNG</a></li>
+        <li><a href="heic-to-jpg.html">HEIC to JPG</a></li>
+        <li><a href="heic-to-png.html">HEIC to PNG</a></li>
+        <li><a href="png-to-jpg.html">PNG to JPG</a></li>
+        <li><a href="avif-to-jpg.html">AVIF to JPG</a></li>
+        <li><a href="compress-image.html">Image size reducer</a></li>
+        <li><a href="remove-photo-location.html">Remove location</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; 2026 Photo Fixer</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="disclosure.html">Disclosure</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/fixer.js" defer></script>
+</body>
+</html>

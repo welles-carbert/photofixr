@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://welles-carbert.github.io/photo-fixer/sitemap.xml

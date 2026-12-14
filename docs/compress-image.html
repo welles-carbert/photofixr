@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Image Size Reducer (Shrink Photos Without Uploading) — Photo Fixer</title>
+  <meta name="description" content="Shrink photo file sizes in your browser to fit strict email and form upload limits. Resize dimensions, adjust JPG quality, and keep your files private.">
+  <link rel="canonical" href="https://welles-carbert.github.io/photo-fixer/compress-image.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Photo Fixer">
+  <meta property="og:title" content="Image Size Reducer (Shrink Photos Without Uploading) — Photo Fixer">
+  <meta property="og:description" content="Shrink photo file sizes in your browser to fit strict email and form upload limits. Nothing is uploaded.">
+  <meta property="og:url" content="https://welles-carbert.github.io/photo-fixer/compress-image.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Image Size Reducer — Photo Fixer">
+  <meta name="twitter:description" content="Reduce photo file sizes right on your device to get under upload limits.">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Photo Fixer",
+        "url": "https://welles-carbert.github.io/photo-fixer/compress-image.html",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All",
+        "description": "Reduce image file sizes locally in your browser by resizing and re-compressing photos without uploading.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the fastest way to get a photo under a 1 MB or 2 MB upload limit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Start with the default preset here: JPG, Large (2048px), and 75% quality. If the file is still above the limit, switch Size to Medium (1280px) or Small (800px), then lower Quality slightly if needed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will a small photo get stretched bigger if I pick Large or Medium?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. This tool never upscales images. If your photo is already smaller than the chosen size, it keeps its original pixel dimensions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How low can I set the Quality slider before the photo looks bad?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Between 70% and 85%, most photos still look crisp at normal viewing size. Below 60%, fine textures, skies, and small text can start to show blocky patches or soft edges."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does shrinking a photo change my original file?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Your original photo stays untouched on your phone or computer. Downloading saves a separate smaller copy."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to tool</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html">Photo Fixer</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="heic-to-jpg.html">HEIC to JPG</a>
+        <a href="webp-to-png.html">WebP to PNG</a>
+        <a href="compress-image.html" aria-current="page">Shrink</a>
+        <a href="remove-photo-location.html">Remove location</a>
+        <a href="index.html">All tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <h1>Image size reducer</h1>
+    <p class="also-called">Also called: compress photo, shrink image file size, reduce photo MB</p>
+    <p class="intro">Got a form, portal, or email limit rejecting your photo for being too big? Drop your images below to shrink them down right in your browser and see the exact new file size before you download.</p>
+
+    <section class="photo-tool" aria-label="Image size reducer" data-photo-tool data-format="jpg" data-size="large" data-quality="75">
+      <p class="privacy-line">Your photos never leave this device. All work happens in your browser.</p>
+
+      <div class="drop-zone">
+        <input class="drop-zone-input" type="file" id="photo-input" multiple accept=".jpg,.jpeg,.png,.heic,.heif,.webp,.avif,.gif,.bmp,image/*" aria-label="Choose photos to shrink">
+        <p class="drop-zone-primary">Drop photos here, or tap to choose files</p>
+        <p class="drop-zone-formats">JPG, PNG, HEIC, HEIF, WebP, AVIF, GIF, BMP</p>
+      </div>
+
+      <div class="tool-controls">
+        <div class="control-group">
+          <span class="control-label" id="format-label">Save as</span>
+          <div class="segmented" role="group" aria-labelledby="format-label">
+            <button type="button" class="segmented-btn" data-format-option="jpg" aria-pressed="true">JPG</button>
+            <button type="button" class="segmented-btn" data-format-option="png" aria-pressed="false">PNG</button>
+            <button type="button" class="segmented-btn" data-format-option="webp" aria-pressed="false">WebP</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="size-select">Size</label>
+          <select class="control-select" id="size-select" data-size-select>
+            <option value="original">Original</option>
+            <option value="large" selected>Large (2048px)</option>
+            <option value="medium">Medium (1280px)</option>
+            <option value="small">Small (800px)</option>
+          </select>
+        </div>
+
+        <div class="control-group" data-quality-group>
+          <label class="control-label" for="quality-range">
+            <span>Quality</span>
+            <span class="control-value" data-quality-value>75%</span>
+          </label>
+          <div class="control-range-wrap">
+            <input class="control-range" type="range" id="quality-range" min="40" max="95" step="5" value="75" data-quality-input>
+          </div>
+        </div>
+      </div>
+
+      <p class="offline-note">Works offline once this page has loaded.</p>
+
+      <div class="tool-status" data-tool-status hidden role="status" aria-live="polite"></div>
+
+      <div class="results-section" data-results-section hidden aria-live="polite">
+        <div class="results-bar">
+          <p class="results-summary" data-results-summary></p>
+          <button type="button" class="start-over-btn" data-start-over>Start over</button>
+        </div>
+        <ul class="results-list" data-results-list></ul>
+      </div>
+    </section>
+
+    <!-- AD SPOT 1 of 2 -->
+    <div class="ad-slot" aria-label="Advertisement"></div>
+
+    <section class="help-section" aria-labelledby="help-heading">
+      <h2 id="help-heading">How to get under an upload limit</h2>
+      <p>Phone cameras shoot huge pictures with thousands of pixels on each side. That is great for printing posters, but it makes files way bigger than websites, email providers, and government forms allow. Two simple levers bring a file down fast: smaller pixel dimensions and lower JPG quality.</p>
+      <p>This page starts with <strong>Large (2048px)</strong> and <strong>75% quality</strong>. That single change usually shrinks a multi-megabyte phone photo dramatically while still looking sharp on any laptop or phone screen. If a strict portal still says the file is too large (for example, under 500 KB or 200 KB), switch Size to <strong>Medium (1280px)</strong> or <strong>Small (800px)</strong> first. Reducing pixel size cuts file weight much faster and cleaner than crushing quality alone.</p>
+      <h3>What quality loss looks like</h3>
+      <p>Between 70% and 85%, most photographs look nearly identical to the original. If you push the Quality slider down near 50% or 40%, you may notice faint blocky squares in smooth skies, soft edges around printed letters, or slight color banding. Drop your photo once, adjust Size or Quality right here, and watch the new size update immediately until it fits your limit.</p>
+    </section>
+
+    <!-- AD SPOT 2 of 2 -->
+    <div class="ad-slot" aria-label="Advertisement"></div>
+
+    <section class="faq-section" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3 class="faq-question">What is the fastest way to get a photo under a 1 MB or 2 MB upload limit?</h3>
+        <p class="faq-answer">Start with the default preset here: JPG, Large (2048px), and 75% quality. If the file is still above the limit, switch Size to Medium (1280px) or Small (800px), then lower Quality slightly if needed.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-question">Will a small photo get stretched bigger if I pick Large or Medium?</h3>
+        <p class="faq-answer">No. This tool never upscales images. If your photo is already smaller than the chosen size, it keeps its original pixel dimensions.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-question">How low can I set the Quality slider before the photo looks bad?</h3>
+        <p class="faq-answer">Between 70% and 85%, most photos still look crisp at normal viewing size. Below 60%, fine textures, skies, and small text can start to show blocky patches or soft edges.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-question">Does shrinking a photo change my original file?</h3>
+        <p class="faq-answer">No. Your original photo stays untouched on your phone or computer. Downloading saves a separate smaller copy.</p>
+      </div>
+    </section>
+
+    <section class="other-tools" aria-labelledby="other-tools-heading">
+      <h2 id="other-tools-heading">Other tools</h2>
+      <ul class="other-tools-links">
+        <li><a href="heic-to-jpg.html">HEIC to JPG</a></li>
+        <li><a href="heic-to-png.html">HEIC to PNG</a></li>
+        <li><a href="webp-to-png.html">WebP to PNG</a></li>
+        <li><a href="webp-to-jpg.html">WebP to JPG</a></li>
+        <li><a href="png-to-jpg.html">PNG to JPG</a></li>
+        <li><a href="avif-to-jpg.html">AVIF to JPG</a></li>
+        <li><a href="remove-photo-location.html">Remove location</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; 2026 Photo Fixer</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="disclosure.html">Disclosure</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/fixer.js" defer></script>
+</body>
+</html>

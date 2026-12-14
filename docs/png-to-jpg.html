@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PNG to JPG Converter (No Upload, Private) — Photo Fixer</title>
+  <meta name="description" content="Convert heavy PNG images into smaller JPG files right in your browser. Transparent areas turn clean white and your photos are never uploaded.">
+  <link rel="canonical" href="https://welles-carbert.github.io/photo-fixer/png-to-jpg.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Photo Fixer">
+  <meta property="og:title" content="PNG to JPG Converter (No Upload, Private) — Photo Fixer">
+  <meta property="og:description" content="Convert heavy PNG images into smaller JPG files right in your browser. Transparent areas turn white and nothing is uploaded.">
+  <meta property="og:url" content="https://welles-carbert.github.io/photo-fixer/png-to-jpg.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="PNG to JPG Converter — Photo Fixer">
+  <meta name="twitter:description" content="Turn large PNG files into lighter JPG photos locally in your browser.">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Photo Fixer",
+        "url": "https://welles-carbert.github.io/photo-fixer/png-to-jpg.html",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All",
+        "description": "Convert PNG images to smaller JPG files in your browser without uploading.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What happens to transparent areas when I convert PNG to JPG?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "JPG does not support transparency, so any clear parts of a PNG are filled with solid white rather than black."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When should I keep a file as PNG instead of converting to JPG?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Keep PNG for screenshots with small text, icons, logos, line drawings, or anything that needs a transparent background."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is my PNG file so much larger than a JPG?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "PNG stores every pixel without throwing away detail. That is great for graphics, but for full-color photos or big screenshots it creates large files. Saving as JPG shrinks the size dramatically."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to tool</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html">Photo Fixer</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="heic-to-jpg.html">HEIC to JPG</a>
+        <a href="webp-to-png.html">WebP to PNG</a>
+        <a href="compress-image.html">Shrink</a>
+        <a href="remove-photo-location.html">Remove location</a>
+        <a href="index.html">All tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <h1>PNG to JPG</h1>
+    <p class="also-called">Also called: PNG to JPEG, convert PNG to JPG, shrink PNG photo</p>
+    <p class="intro">Turn oversized PNG files into lighter JPGs that upload faster and fit inside strict attachment limits. Drop one or more PNGs below to convert them directly on your device.</p>
+
+    <section class="photo-tool" aria-label="PNG to JPG converter" data-photo-tool data-format="jpg" data-size="original" data-quality="85">
+      <p class="privacy-line">Your photos never leave this device. All work happens in your browser.</p>
+
+      <div class="drop-zone">
+        <input class="drop-zone-input" type="file" id="photo-input" multiple accept=".png,.heic,.heif,.jpg,.jpeg,.webp,.avif,.gif,.bmp,image/*" aria-label="Choose PNG images to convert to JPG">
+        <p class="drop-zone-primary">Drop photos here, or tap to choose files</p>
+        <p class="drop-zone-formats">PNG, HEIC, HEIF, JPG, WebP, AVIF, GIF, BMP</p>
+      </div>
+
+      <div class="tool-controls">
+        <div class="control-group">
+          <span class="control-label" id="format-label">Save as</span>
+          <div class="segmented" role="group" aria-labelledby="format-label">
+            <button type="button" class="segmented-btn" data-format-option="jpg" aria-pressed="true">JPG</button>
+            <button type="button" class="segmented-btn" data-format-option="png" aria-pressed="false">PNG</button>
+            <button type="button" class="segmented-btn" data-format-option="webp" aria-pressed="false">WebP</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="size-select">Size</label>
+          <select class="control-select" id="size-select" data-size-select>
+            <option value="original" selected>Original</option>
+            <option value="large">Large (2048px)</option>
+            <option value="medium">Medium (1280px)</option>
+            <option value="small">Small (800px)</option>
+          </select>
+        </div>
+
+        <div class="control-group" data-quality-group>
+          <label class="control-label" for="quality-range">
+            <span>Quality</span>
+            <span class="control-value" data-quality-value>85%</span>
+          </label>
+          <div class="control-range-wrap">
+            <input class="control-range" type="range" id="quality-range" min="40" max="95" step="5" value="85" data-quality-input>
+          </div>
+        </div>
+      </div>
+
+      <p class="offline-note">Works offline once this page has loaded.</p>
+
+      <div class="tool-status" data-tool-status hidden role="status" aria-live="polite"></div>
+
+      <div class="results-section" data-results-section hidden aria-live="polite">
+        <div class="results-bar">
+          <p class="results-summary" data-results-summary></p>
+          <button type="button" class="start-over-btn" data-start-over>Start over</button>
+        </div>
+        <ul class="results-list" data-results-list></ul>
+      </div>
+    </section>
+
+    <!-- AD SPOT 1 of 2 -->
+    <div class="ad-slot" aria-label="Advertisement"></div>
+
+    <section class="help-section" aria-labelledby="help-heading">
+      <h2 id="help-heading">When to use JPG and when to keep PNG</h2>
+      <p>Cameras, phones, and screen recorders sometimes export large PNG files that take several megabytes each. If the image is a photograph, converting PNG to JPG usually cuts the file size sharply while looking almost the same to the eye. That makes it much easier to send by email or upload to forms that only accept JPG.</p>
+      <p>PNG is still the better choice in a few cases: screenshots full of small text, sharp logos, diagrams with crisp lines, and images with transparent backgrounds. JPG compression can leave faint fuzz around sharp letters, and JPG cannot store transparency. When this tool saves a transparent PNG as a JPG, every transparent area is filled with solid white so the picture looks clean instead of turning black.</p>
+      <p>Need an even smaller file after converting? Choose a smaller preset in the Size menu or slide Quality down toward 75%. Everything runs inside your browser with no server uploads.</p>
+    </section>
+
+    <!-- AD SPOT 2 of 2 -->
+    <div class="ad-slot" aria-label="Advertisement"></div>
+
+    <section class="faq-section" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3 class="faq-question">What happens to transparent areas when I convert PNG to JPG?</h3>
+        <p class="faq-answer">JPG does not support transparency, so any clear parts of a PNG are filled with solid white rather than black.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-question">When should I keep a file as PNG instead of converting to JPG?</h3>
+        <p class="faq-answer">Keep PNG for screenshots with small text, icons, logos, line drawings, or anything that needs a transparent background.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-question">Why is my PNG file so much larger than a JPG?</h3>
+        <p class="faq-answer">PNG stores every pixel without throwing away detail. That is great for graphics, but for full-color photos or big screenshots it creates large files. Saving as JPG shrinks the size dramatically.</p>
+      </div>
+    </section>
+
+    <section class="other-tools" aria-labelledby="other-tools-heading">
+      <h2 id="other-tools-heading">Other tools</h2>
+      <ul class="other-tools-links">
+        <li><a href="heic-to-jpg.html">HEIC to JPG</a></li>
+        <li><a href="heic-to-png.html">HEIC to PNG</a></li>
+        <li><a href="webp-to-png.html">WebP to PNG</a></li>
+        <li><a href="webp-to-jpg.html">WebP to JPG</a></li>
+        <li><a href="avif-to-jpg.html">AVIF to JPG</a></li>
+        <li><a href="compress-image.html">Image size reducer</a></li>
+        <li><a href="remove-photo-location.html">Remove location</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; 2026 Photo Fixer</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="disclosure.html">Disclosure</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/fixer.js" defer></script>
+</body>
+</html>

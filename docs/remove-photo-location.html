@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Remove Location from a Photo (EXIF &amp; GPS Remover) — Photo Fixer</title>
+  <meta name="description" content="Remove GPS location and camera EXIF data from photos directly in your browser. See if location data was found in JPG files and download a clean copy.">
+  <link rel="canonical" href="https://welles-carbert.github.io/photo-fixer/remove-photo-location.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Photo Fixer">
+  <meta property="og:title" content="Remove Location from a Photo (EXIF &amp; GPS Remover) — Photo Fixer">
+  <meta property="og:description" content="Remove GPS location and camera EXIF data from photos directly in your browser. Nothing is uploaded.">
+  <meta property="og:url" content="https://welles-carbert.github.io/photo-fixer/remove-photo-location.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Remove Location from a Photo — Photo Fixer">
+  <meta name="twitter:description" content="Check for GPS coordinates and strip camera EXIF metadata from photos on your device.">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Photo Fixer",
+        "url": "https://welles-carbert.github.io/photo-fixer/remove-photo-location.html",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All",
+        "description": "Inspect JPG photos for GPS location and camera EXIF tags and save clean copies with all metadata removed inside your browser.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What data gets removed from my photo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Redrawing the photo in your browser drops GPS latitude and longitude, camera make and model, lens details, date and time taken, and other hidden EXIF blocks."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do websites like Facebook, Instagram, or eBay already remove photo location?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Many large social networks and marketplaces strip EXIF data automatically when you upload a photo, though policies can change. Email attachments, messaging apps that send original files, forums, and cloud share links often keep the location data intact."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why would I use a browser tool instead of an upload-based metadata remover?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If you are removing your home address from a photo for privacy, sending the original file with your GPS coordinates to someone else's server defeats the point. Here, the photo never leaves your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it remove anything visible in the picture itself?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It removes hidden file metadata only. Always check the picture itself for street signs, house numbers, license plates, or mail labels before posting."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to tool</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html">Photo Fixer</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="heic-to-jpg.html">HEIC to JPG</a>
+        <a href="webp-to-png.html">WebP to PNG</a>
+        <a href="compress-image.html">Shrink</a>
+        <a href="remove-photo-location.html" aria-current="page">Remove location</a>
+        <a href="index.html">All tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <h1>Remove location from a photo</h1>
+    <p class="also-called">Also called: remove GPS from photo, strip EXIF data, photo metadata remover</p>
+    <p class="intro">Strip hidden GPS coordinates and camera details from your photos before sending or listing them online. Drop one or more photos below to see what was stored in JPG files and download clean copies.</p>
+
+    <section class="photo-tool" aria-label="Photo location and EXIF remover" data-photo-tool data-format="jpg" data-size="original" data-quality="85">
+      <p class="privacy-line">Your photos never leave this device. All work happens in your browser.</p>
+
+      <div class="drop-zone">
+        <input class="drop-zone-input" type="file" id="photo-input" multiple accept=".jpg,.jpeg,.heic,.heif,.png,.webp,.avif,.gif,.bmp,image/*" aria-label="Choose photos to strip location data from">
+        <p class="drop-zone-primary">Drop photos here, or tap to choose files</p>
+        <p class="drop-zone-formats">JPG, HEIC, HEIF, PNG, WebP, AVIF, GIF, BMP</p>
+      </div>
+
+      <div class="tool-controls">
+        <div class="control-group">
+          <span class="control-label" id="format-label">Save as</span>
+          <div class="segmented" role="group" aria-labelledby="format-label">
+            <button type="button" class="segmented-btn" data-format-option="jpg" aria-pressed="true">JPG</button>
+            <button type="button" class="segmented-btn" data-format-option="png" aria-pressed="false">PNG</button>
+            <button type="button" class="segmented-btn" data-format-option="webp" aria-pressed="false">WebP</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="size-select">Size</label>
+          <select class="control-select" id="size-select" data-size-select>
+            <option value="original" selected>Original</option>
+            <option value="large">Large (2048px)</option>
+            <option value="medium">Medium (1280px)</option>
+            <option value="small">Small (800px)</option>
+          </select>
+        </div>
+
+        <div class="control-group" data-quality-group>
+          <label class="control-label" for="quality-range">
+            <span>Quality</span>
+            <span class="control-value" data-quality-value>85%</span>
+          </label>
+          <div class="control-range-wrap">
+            <input class="control-range" type="range" id="quality-range" min="40" max="95" step="5" value="85" data-quality-input>
+          </div>
+        </div>
+      </div>
+
+      <p class="offline-note">Works offline once this page has loaded.</p>
+
+      <div class="tool-status" data-tool-status hidden role="status" aria-live="polite"></div>
+
+      <div class="results-section" data-results-section hidden aria-live="polite">
+        <div class="results-bar">
+          <p class="results-summary" data-results-summary></p>
+          <button type="button" class="start-over-btn" data-start-over>Start over</button>
+        </div>
+        <ul class="results-list" data-results-list></ul>
+      </div>
+    </section>
+
+    <!-- AD SPOT 1 of 2 -->
+    <div class="ad-slot" aria-label="Advertisement"></div>
+
+    <section class="help-section" aria-labelledby="help-heading">
+      <h2 id="help-heading">What EXIF and GPS data are, and who can see them</h2>
+      <p>Whenever you take a picture with a smartphone, the camera usually tucks extra notes inside the image file called EXIF metadata. That block often holds the exact date and time, the phone model, and the GPS latitude and longitude where you were standing. Anyone who downloads the original file can open its properties or info panel and drop those coordinates straight onto a map.</p>
+      <p>People selling items on classifieds, posting photos of pets or home projects on forums, or emailing pictures to strangers often strip this data so a photo taken in their living room does not reveal their home address. For JPG files, this tool reads the EXIF header in your browser first so you can see whether location data and camera details were found, then re-encodes the pixels into a fresh file with all metadata removed.</p>
+      <p>One honest note: many big social platforms already strip EXIF metadata on upload. However, email attachments, direct messages sent as files, smaller forums, classifieds, and shared cloud folders often leave GPS data attached. Cleaning the photo yourself before sending takes a second and guarantees the copy you share has no hidden location.</p>
+    </section>
+
+    <!-- AD SPOT 2 of 2 -->
+    <div class="ad-slot" aria-label="Advertisement"></div>
+
+    <section class="faq-section" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3 class="faq-question">What data gets removed from my photo?</h3>
+        <p class="faq-answer">Redrawing the photo in your browser drops GPS latitude and longitude, camera make and model, lens details, date and time taken, and other hidden EXIF blocks.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-question">Do websites like Facebook, Instagram, or eBay already remove photo location?</h3>
+        <p class="faq-answer">Many large social networks and marketplaces strip EXIF data automatically when you upload a photo, though policies can change. Email attachments, messaging apps that send original files, forums, and cloud share links often keep the location data intact.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-question">Why would I use a browser tool instead of an upload-based metadata remover?</h3>
+        <p class="faq-answer">If you are removing your home address from a photo for privacy, sending the original file with your GPS coordinates to someone else's server defeats the point. Here, the photo never leaves your device.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-question">Does it remove anything visible in the picture itself?</h3>
+        <p class="faq-answer">No. It removes hidden file metadata only. Always check the picture itself for street signs, house numbers, license plates, or mail labels before posting.</p>
+      </div>
+    </section>
+
+    <section class="other-tools" aria-labelledby="other-tools-heading">
+      <h2 id="other-tools-heading">Other tools</h2>
+      <ul class="other-tools-links">
+        <li><a href="heic-to-jpg.html">HEIC to JPG</a></li>
+        <li><a href="heic-to-png.html">HEIC to PNG</a></li>
+        <li><a href="webp-to-png.html">WebP to PNG</a></li>
+        <li><a href="webp-to-jpg.html">WebP to JPG</a></li>
+        <li><a href="png-to-jpg.html">PNG to JPG</a></li>
+        <li><a href="avif-to-jpg.html">AVIF to JPG</a></li>
+        <li><a href="compress-image.html">Image size reducer</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; 2026 Photo Fixer</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="disclosure.html">Disclosure</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/fixer.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebP to PNG Converter (No Upload, Instant) — Photo Fixer</title>
+  <meta name="description" content="Convert saved WebP images to standard PNG files directly in your browser. Keeps transparency, works offline, and never uploads your files.">
+  <link rel="canonical" href="https://welles-carbert.github.io/photo-fixer/webp-to-png.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Photo Fixer">
+  <meta property="og:title" content="WebP to PNG Converter (No Upload, Instant) — Photo Fixer">
+  <meta property="og:description" content="Convert saved WebP images to standard PNG files directly in your browser. Keeps transparency and never uploads your files.">
+  <meta property="og:url" content="https://welles-carbert.github.io/photo-fixer/webp-to-png.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="WebP to PNG Converter — Photo Fixer">
+  <meta name="twitter:description" content="Turn saved WebP web images into standard PNG files on your own device.">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Photo Fixer",
+        "url": "https://welles-carbert.github.io/photo-fixer/webp-to-png.html",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All",
+        "description": "Convert WebP images to PNG right in your browser with transparency preserved and zero uploads.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why do pictures I save from websites end up as WebP files?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Websites serve images in WebP format because WebP files load faster over the internet. When you right-click and save the image, your browser saves it in that WebP format."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does converting WebP to PNG keep transparent backgrounds?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. PNG supports full transparency, so logos, stickers, and cutouts keep their clear backgrounds when converted from WebP."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if I just rename .webp to .png?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Renaming the file extension does not change the image data inside. Many apps will still refuse to open it. Converting it here creates a real PNG file."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I pick PNG or JPG for a WebP photo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pick PNG for graphics, screenshots, sharp text, or transparent backgrounds. Pick JPG if it is a regular photograph and you want a smaller file size."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to tool</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html">Photo Fixer</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="heic-to-jpg.html">HEIC to JPG</a>
+        <a href="webp-to-png.html" aria-current="page">WebP to PNG</a>
+        <a href="compress-image.html">Shrink</a>
+        <a href="remove-photo-location.html">Remove location</a>
+        <a href="index.html">All tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <h1>WebP to PNG</h1>
+    <p class="also-called">Also called: convert WebP to PNG, save WebP as PNG, WebP image converter</p>
+    <p class="intro">Saved an image from a website and got a .webp file that your app will not open? Drop it below to turn it into a normal PNG with transparent backgrounds kept intact.</p>
+
+    <section class="photo-tool" aria-label="WebP to PNG converter" data-photo-tool data-format="png" data-size="original" data-quality="85">
+      <p class="privacy-line">Your photos never leave this device. All work happens in your browser.</p>
+
+      <div class="drop-zone">
+        <input class="drop-zone-input" type="file" id="photo-input" multiple accept=".webp,.heic,.heif,.jpg,.jpeg,.png,.avif,.gif,.bmp,image/*" aria-label="Choose WebP images to convert to PNG">
+        <p class="drop-zone-primary">Drop photos here, or tap to choose files</p>
+        <p class="drop-zone-formats">WebP, HEIC, HEIF, JPG, PNG, AVIF, GIF, BMP</p>
+      </div>
+
+      <div class="tool-controls">
+        <div class="control-group">
+          <span class="control-label" id="format-label">Save as</span>
+          <div class="segmented" role="group" aria-labelledby="format-label">
+            <button type="button" class="segmented-btn" data-format-option="jpg" aria-pressed="false">JPG</button>
+            <button type="button" class="segmented-btn" data-format-option="png" aria-pressed="true">PNG</button>
+            <button type="button" class="segmented-btn" data-format-option="webp" aria-pressed="false">WebP</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="size-select">Size</label>
+          <select class="control-select" id="size-select" data-size-select>
+            <option value="original" selected>Original</option>
+            <option value="large">Large (2048px)</option>
+            <option value="medium">Medium (1280px)</option>
+            <option value="small">Small (800px)</option>
+          </select>
+        </div>
+
+        <div class="control-group" data-quality-group hidden>
+          <label class="control-label" for="quality-range">
+            <span>Quality</span>
+            <span class="control-value" data-quality-value>85%</span>
+          </label>
+          <div class="control-range-wrap">
+            <input class="control-range" type="range" id="quality-range" min="40" max="95" step="5" value="85" data-quality-input>
+          </div>
+        </div>
+      </div>
+
+      <p class="offline-note">Works offline once this page has loaded.</p>
+
+      <div class="tool-status" data-tool-status hidden role="status" aria-live="polite"></div>
+
+      <div class="results-section" data-results-section hidden aria-live="polite">
+        <div class="results-bar">
+          <p class="results-summary" data-results-summary></p>
+          <button type="button" class="start-over-btn" data-start-over>Start over</button>
+        </div>
+        <ul class="results-list" data-results-list></ul>
+      </div>
+    </section>
+
+    <!-- AD SPOT 1 of 2 -->
+    <div class="ad-slot" aria-label="Advertisement"></div>
+
+    <section class="help-section" aria-labelledby="help-heading">
+      <h2 id="help-heading">Why saved web images come out as WebP</h2>
+      <p>Most modern websites automatically convert their pictures to WebP before sending them to your browser. WebP files are smaller to download than PNG or JPG, so pages load faster. The snag shows up when you right-click and save a picture: instead of a normal PNG or JPG, your computer saves a .webp file.</p>
+      <p>Web browsers can display WebP easily, which is why the image looked fine on the website, yet many desktop programs, older document editors, print shops, and upload forms still reject WebP files. Simply renaming the extension from .webp to .png does not convert the underlying image data, so the file still fails to open.</p>
+      <p>This tool uses your browser to redraw the WebP image as a genuine PNG file right on your computer or phone. PNG keeps crisp edges on text and graphics and preserves transparent backgrounds. If your file is a regular photograph and you want a smaller size instead, switch Save as to JPG or use the <a href="webp-to-jpg.html">WebP to JPG</a> page.</p>
+    </section>
+
+    <!-- AD SPOT 2 of 2 -->
+    <div class="ad-slot" aria-label="Advertisement"></div>
+
+    <section class="faq-section" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3 class="faq-question">Why do pictures I save from websites end up as WebP files?</h3>
+        <p class="faq-answer">Websites serve images in WebP format because WebP files load faster over the internet. When you right-click and save the image, your browser saves it in that WebP format.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-question">Does converting WebP to PNG keep transparent backgrounds?</h3>
+        <p class="faq-answer">Yes. PNG supports full transparency, so logos, stickers, and cutouts keep their clear backgrounds when converted from WebP.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-question">What if I just rename .webp to .png?</h3>
+        <p class="faq-answer">Renaming the file extension does not change the image data inside. Many apps will still refuse to open it. Converting it here creates a real PNG file.</p>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-question">Should I pick PNG or JPG for a WebP photo?</h3>
+        <p class="faq-answer">Pick PNG for graphics, screenshots, sharp text, or transparent backgrounds. Pick JPG if it is a regular photograph and you want a smaller file size.</p>
+      </div>
+    </section>
+
+    <section class="other-tools" aria-labelledby="other-tools-heading">
+      <h2 id="other-tools-heading">Other tools</h2>
+      <ul class="other-tools-links">
+        <li><a href="webp-to-jpg.html">WebP to JPG</a></li>
+        <li><a href="heic-to-jpg.html">HEIC to JPG</a></li>
+        <li><a href="heic-to-png.html">HEIC to PNG</a></li>
+        <li><a href="png-to-jpg.html">PNG to JPG</a></li>
+        <li><a href="avif-to-jpg.html">AVIF to JPG</a></li>
+        <li><a href="compress-image.html">Image size reducer</a></li>
+        <li><a href="remove-photo-location.html">Remove location</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; 2026 Photo Fixer</p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="disclosure.html">Disclosure</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/fixer.js" defer></script>
+</body>
+</html>

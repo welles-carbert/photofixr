@@ -1,0 +1,6 @@
+{
+  "name": "Photo Fixer",
+  "description": "Convert HEIC, WebP, PNG, or AVIF photos to JPG or PNG, shrink file sizes, and remove hidden GPS location data directly in your browser without uploading.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
